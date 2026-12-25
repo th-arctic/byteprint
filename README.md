@@ -6,7 +6,7 @@ It analyzes a file in chunks, classifies each chunk by byte type, calculates its
 
 ## How It Works
 
-* **C (`c/analyzer.c`)** reads the binary file in chunks and calculates each block's dominant byte class and Shannon entropy (`0.0` to `8.0`).
+* **C (`c_core/analyzer.c`)** reads the binary file in chunks and calculates each block's dominant byte class and Shannon entropy (`0.0` to `8.0`).
 * **Rust (`src/main.rs`)** calls the C analyzer via FFI and renders the output using 24-bit ANSI TrueColor escape codes.
 
 ### Color Legend
@@ -31,3 +31,4 @@ Brightness reflects local **entropy**: darker blocks are flat or repetitive, and
 git clone [https://github.com/](https://github.com/)<your-username>/byteprint.git
 cd byteprint
 cargo run -- <path-to-file>
+```
