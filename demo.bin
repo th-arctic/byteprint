@@ -1,0 +1,9 @@
+python3 -c '
+import random
+data = bytearray()
+data += b"\x00" * 1024                                    # Row 1-2: Null bytes (dark gray)
+data += b"A" * 1024                                       # Row 3-4: Low-entropy text (dim blue)
+data += bytes((i % 95) + 32 for i in range(1024))         # Row 5-6: High-entropy text (bright blue)
+data += bytes(random.getrandbits(8) for _ in range(1024)) # Row 7-8: Random binary (bright orange)
+open("demo.bin", "wb").write(data)
+'
